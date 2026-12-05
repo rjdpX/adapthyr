@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="850" viewBox="0 0 1800 850" role="img" aria-labelledby="title desc">
+  <title id="title">Three Task D adaptation mechanisms compared in E01.6b</title>
+  <desc id="desc">Trained generator and random generator optimize a scalar latent through a frozen generator to make a 33-dimensional adapter. An independent adapter directly optimizes 33 parameters. All share frozen Task A backbone and five Task D observations; a test grid evaluates without updates.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #20252b; }
+      .small { font-size: 21px; } .label { font-size: 25px; font-weight: 600; }
+      .panel { fill: none; stroke: #b9c1c9; stroke-width: 1.5; }
+      .box { stroke: #56616d; stroke-width: 1.6; rx: 8; ry: 8; }
+      .frozen { fill: #e8eef3; } .trainable { fill: #fbe9dc; } .generated { fill: #e7f1e9; }
+      .data { fill: #f5f2e8; } .loss { fill: #f2e8ed; } .eval { fill: #f4f5f6; }
+      .arrow { fill: none; stroke: #4b5560; stroke-width: 2.2; marker-end: url(#head); }
+      .feedback { fill: none; stroke: #b45c44; stroke-width: 2.2; stroke-dasharray: 8 6; marker-end: url(#feedbackHead); }
+      .evalArrow { fill: none; stroke: #63798c; stroke-width: 2.2; stroke-dasharray: 3 5; marker-end: url(#evalHead); }
+      .thin { fill: none; stroke: #4b5560; stroke-width: 1.7; }
+      .plus { font-size: 36px; font-weight: 500; text-anchor: middle; dominant-baseline: middle; }
+      .center { text-anchor: middle; } .frozenText { fill: #4d687c; } .trainText { fill: #9a4e38; }
+    </style>
+    <marker id="head" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4b5560"/></marker>
+    <marker id="feedbackHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b45c44"/></marker>
+    <marker id="evalHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#63798c"/></marker>
+  </defs>
+
+  <!-- Shared experimental inputs -->
+  <text x="900" y="38" class="small center" fill="#56616d">Shared Task D setting: same five labeled observations for adaptation; same held-out grid for final evaluation</text>
+  <rect x="70" y="72" width="305" height="77" class="box data"/>
+  <text x="222" y="103" class="label center">5 D observations</text><text x="222" y="131" class="small center">(x, 1.5 sin(x))</text>
+  <rect x="1420" y="72" width="310" height="77" class="box eval"/>
+  <text x="1575" y="103" class="label center">Held-out D test grid</text><text x="1575" y="131" class="small center">256 inputs · no updates</text>
+
+  <!-- Panels -->
+  <rect x="35" y="185" width="545" height="570" class="panel"/>
+  <rect x="628" y="185" width="545" height="570" class="panel"/>
+  <rect x="1220" y="185" width="545" height="570" class="panel"/>
+  <text x="62" y="225" class="label">(a) Trained generator</text>
+  <text x="655" y="225" class="label">(b) Random generator</text>
+  <text x="1247" y="225" class="label">(c) Independent adapter</text>
+
+  <!-- Panel A -->
+  <rect x="115" y="270" width="135" height="68" class="box trainable"/>
+  <text x="182" y="300" class="label center">z ∈ ℝ</text><text x="182" y="325" class="small center trainText">optimized</text>
+  <rect x="315" y="260" width="190" height="88" class="box frozen"/>
+  <text x="410" y="291" class="label center">G<tspan baseline-shift="sub" font-size="16">φ</tspan></text><text x="410" y="318" class="small center frozenText">trained on A/B/C</text><text x="410" y="340" class="small center frozenText">frozen for D</text>
+  <path d="M250 304 L315 304" class="arrow"/>
+  <rect x="315" y="385" width="190" height="70" class="box generated"/>
+  <text x="410" y="414" class="label center">θ = G<tspan baseline-shift="sub" font-size="16">φ</tspan>(z)</text><text x="410" y="440" class="small center">θ ∈ ℝ³³</text>
+  <path d="M410 348 L410 385" class="arrow"/>
+
+  <!-- Panel B -->
+  <rect x="708" y="270" width="135" height="68" class="box trainable"/>
+  <text x="775" y="300" class="label center">z ∈ ℝ</text><text x="775" y="325" class="small center trainText">optimized</text>
+  <rect x="908" y="260" width="190" height="88" class="box frozen"/>
+  <text x="1003" y="291" class="label center">G<tspan baseline-shift="sub" font-size="16">φ</tspan></text><text x="1003" y="318" class="small center frozenText">random initialization</text><text x="1003" y="340" class="small center frozenText">never trained · frozen</text>
+  <path d="M843 304 L908 304" class="arrow"/>
+  <rect x="908" y="385" width="190" height="70" class="box generated"/>
+  <text x="1003" y="414" class="label center">θ = G<tspan baseline-shift="sub" font-size="16">φ</tspan>(z)</text><text x="1003" y="440" class="small center">θ ∈ ℝ³³</text>
+  <path d="M1003 348 L1003 385" class="arrow"/>
+
+  <!-- Panel C -->
+  <rect x="1375" y="270" width="235" height="78" class="box trainable"/>
+  <text x="1492" y="301" class="label center">θ ∈ ℝ³³</text><text x="1492" y="327" class="small center trainText">fresh · optimized directly</text>
+  <rect x="1375" y="385" width="235" height="70" class="box generated"/>
+  <text x="1492" y="414" class="label center">Residual head</text><text x="1492" y="440" class="small center">Δ<tspan baseline-shift="sub" font-size="16">θ</tspan>(x)</text>
+  <path d="M1492 348 L1492 385" class="arrow"/>
+
+  <!-- Repeated forward path: frozen backbone, correction and sum -->
+  <!-- A -->
+  <rect x="72" y="505" width="150" height="78" class="box frozen"/>
+  <text x="147" y="536" class="label center">π<tspan baseline-shift="sub" font-size="16">A</tspan>(x)</text><text x="147" y="561" class="small center frozenText">frozen backbone</text>
+  <circle cx="330" cy="550" r="23" fill="#fff" stroke="#56616d" stroke-width="1.6"/><text x="330" y="551" class="plus">+</text>
+  <text x="330" y="592" class="small center">ŷ = π<tspan baseline-shift="sub" font-size="14">A</tspan>(x)+Δ<tspan baseline-shift="sub" font-size="14">θ</tspan>(x)</text>
+  <path d="M222 544 L307 544" class="arrow"/><path d="M410 455 L410 501 L353 501 L353 533" class="arrow"/>
+  <rect x="435" y="515" width="105" height="70" class="box loss"/>
+  <text x="487" y="544" class="label center">ℒ<tspan baseline-shift="sub" font-size="16">D</tspan></text><text x="487" y="567" class="small center">MSE</text>
+  <path d="M353 550 L435 550" class="arrow"/><path d="M222 149 L222 505" class="arrow"/>
+  <path d="M435 574 L435 648 L182 648 L182 338" class="feedback"/>
+
+  <!-- B -->
+  <rect x="665" y="505" width="150" height="78" class="box frozen"/>
+  <text x="740" y="536" class="label center">π<tspan baseline-shift="sub" font-size="16">A</tspan>(x)</text><text x="740" y="561" class="small center frozenText">frozen backbone</text>
+  <circle cx="923" cy="550" r="23" fill="#fff" stroke="#56616d" stroke-width="1.6"/><text x="923" y="551" class="plus">+</text>
+  <text x="923" y="592" class="small center">ŷ = π<tspan baseline-shift="sub" font-size="14">A</tspan>(x)+Δ<tspan baseline-shift="sub" font-size="14">θ</tspan>(x)</text>
+  <path d="M815 544 L900 544" class="arrow"/><path d="M1003 455 L1003 501 L946 501 L946 533" class="arrow"/>
+  <rect x="1028" y="515" width="105" height="70" class="box loss"/>
+  <text x="1080" y="544" class="label center">ℒ<tspan baseline-shift="sub" font-size="16">D</tspan></text><text x="1080" y="567" class="small center">MSE</text>
+  <path d="M946 550 L1028 550" class="arrow"/><path d="M222 149 L222 470 L740 470 L740 505" class="arrow"/>
+  <path d="M1028 574 L1028 648 L775 648 L775 338" class="feedback"/>
+
+  <!-- C -->
+  <rect x="1257" y="505" width="150" height="78" class="box frozen"/>
+  <text x="1332" y="536" class="label center">π<tspan baseline-shift="sub" font-size="16">A</tspan>(x)</text><text x="1332" y="561" class="small center frozenText">frozen backbone</text>
+  <circle cx="1515" cy="550" r="23" fill="#fff" stroke="#56616d" stroke-width="1.6"/><text x="1515" y="551" class="plus">+</text>
+  <text x="1515" y="592" class="small center">ŷ = π<tspan baseline-shift="sub" font-size="14">A</tspan>(x)+Δ<tspan baseline-shift="sub" font-size="14">θ</tspan>(x)</text>
+  <path d="M1407 544 L1492 544" class="arrow"/><path d="M1492 455 L1492 527" class="arrow"/>
+  <rect x="1620" y="515" width="105" height="70" class="box loss"/>
+  <text x="1672" y="544" class="label center">ℒ<tspan baseline-shift="sub" font-size="16">D</tspan></text><text x="1672" y="567" class="small center">MSE</text>
+  <path d="M1538 550 L1620 550" class="arrow"/><path d="M222 149 L222 470 L1332 470 L1332 505" class="arrow"/>
+  <path d="M1620 574 L1620 648 L1492 648 L1492 348" class="feedback"/>
+
+  <!-- Test evaluation paths -->
+  <path d="M1575 149 L1575 430 L540 430" class="evalArrow"/>
+  <path d="M1575 149 L1575 450 L1133 450" class="evalArrow"/>
+  <path d="M1575 149 L1575 470 L1725 470" class="evalArrow"/>
+  <text x="1120" y="425" class="small" fill="#63798c">final evaluation only</text>
+
+  <!-- Legend -->
+  <line x1="150" y1="798" x2="205" y2="798" class="arrow"/><text x="218" y="805" class="small">forward computation / parameter generation</text>
+  <line x1="640" y1="798" x2="695" y2="798" class="feedback"/><text x="708" y="805" class="small">optimization feedback</text>
+  <line x1="1010" y1="798" x2="1065" y2="798" class="evalArrow"/><text x="1078" y="805" class="small">evaluation only (no update)</text>
+  <rect x="1385" y="781" width="20" height="20" class="box frozen"/><text x="1415" y="798" class="small">frozen</text>
+  <rect x="1500" y="781" width="20" height="20" class="box trainable"/><text x="1530" y="798" class="small">optimized</text>
+  <rect x="1630" y="781" width="20" height="20" class="box generated"/><text x="1660" y="798" class="small">generated / applied</text>
+</svg>

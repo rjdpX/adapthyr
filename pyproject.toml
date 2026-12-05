@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adapthyr"
+version = "0.1.0"
+description = "Learning Reusable Movement Representations through Generative Adapter Spaces for Continual Robotic Skill Learning"
+requires-python = "==3.10.*"
+dependencies = [
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+    "numpy==1.23.5",
+    "mujoco==2.3.7",
+    "robosuite==1.4.0",
+    "robomimic==0.2.0",
+    "bddl==1.0.1",
+    "gym==0.25.2",
+    "hydra-core==1.2.0",
+    "transformers==4.21.1",
+    "opencv-python==4.6.0.66",
+    "einops==0.4.1",
+    "easydict==1.9",
+    "cloudpickle==2.1.0",
+    "future==0.18.2",
+    "thop==0.1.1-2209072238",
+    "matplotlib==3.5.3",
+    "tensorboard>=2.20,<2.22",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "termcolor>=2.0",
+    "h5py>=3.10",
+    "huggingface-hub>=0.25",
+    "libero",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+torchvision = { index = "pytorch-cu124" }
+libero = { path = "third_party/LIBERO", editable = true }
+
+[tool.uv.config-settings-package]
+libero = { editable_mode = "compat" }

@@ -1,0 +1,12 @@
+# E01.1 only. Python 3.13; install inside .venv.
+# CUDA 12.8 PyTorch wheels from the official PyTorch index.
+# Host NVIDIA driver reports CUDA 13.0 capability; runtime execution still needs validation.
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch==2.7.1+cu128
+matplotlib==3.10.3
+tensorboard==2.20.0
+
+# Tests use Python's built-in unittest; no separate test dependency.
+# Direct dependencies are pinned; this is not a full transitive lockfile.
+# LIBERO dependencies are deliberately excluded from this synthetic environment.
